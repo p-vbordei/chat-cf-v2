@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chat-cf",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-11",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "SERVER_NAME": "matrix.example.com",
+    "ALLOW_OPEN_REGISTRATION": "false",
+    "TURN_URIS": "turn:turn.matrix.org:3478?transport=udp,turn:turn.matrix.org:3478?transport=tcp",
+    "TURN_SHARED_SECRET": "change-me-in-production",
+    "MAIL_API_URL": "https://mail.example.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chat_db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "chat-media"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "USER_SYNC",
+        "class_name": "UserSyncDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["RoomRealtime"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["UserSyncDO"],
+      "deleted_classes": ["RoomRealtime"]
+    }
+  ]
+}

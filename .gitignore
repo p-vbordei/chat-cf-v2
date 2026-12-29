@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.dev.vars*
+*.bak
+.env*
+.DS_Store
+dist/
+out/
+tmp/
+*.log
+.system_generated/
+.turbo/
+coverage/

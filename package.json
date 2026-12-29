@@ -1,0 +1,21 @@
+{
+  "name": "chat-cf-v2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "dev": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply chat_db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply chat_db --remote",
+    "types": "wrangler types",
+    "test": "node --experimental-strip-types scripts/test-e2e.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260914.1",
+    "@types/node": "^26.5.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.131.2"
+  }
+}
